@@ -1,0 +1,171 @@
+/* Importando a fonte Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    padding: 20px;
+}
+
+/* Container central */
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #1e1e1e;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Input e botão */
+input, button {
+    padding: 12px;
+    margin: 8px 0;
+    width: 100%;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+input {
+    background: #2c2c2c;
+    color: #fff;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+input:focus {
+    outline: none; /* remove contorno azul */
+    border: 2px solid #7700ff; 
+    box-shadow: 0 0 6px #7700ff;
+}
+
+button {
+    background: #7700ff;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #5c00b3;
+}
+
+/* Resultados */
+.jogo {
+    border: 1px solid #333;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: #1f1f1f;
+    transition: transform 0.2s;
+}
+
+.jogo:hover {
+    transform: translateY(-2px);
+}
+
+.midia, .selecao-midias {
+    margin-top: 10px;
+}
+
+.selecao-midias p {
+    margin-bottom: 6px;
+}
+
+.selecao-midias button {
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: #444;
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.selecao-midias button:hover {
+    background: #666;
+}
+
+/* Loader */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.loader {
+    border: 4px solid #2c2c2c;
+    border-top: 4px solid #5c00b3;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}
+
+/* Mensagem de erro */
+.msg-erro {
+    color: #ff4d4d;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Mensagem flutuante centralizada */
+.mensagem-flutuante {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #7700ff;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    z-index: 9999;
+    opacity: 0;
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+    animation: aparecerDesaparecer 2s forwards;
+}
+
+@keyframes aparecerDesaparecer {
+    0% { opacity: 0; transform: translate(-50%, -20px);}
+    10% { opacity: 0.95; transform: translate(-50%, 0);}
+    80% { opacity: 0.95; transform: translate(-50%, 0);}
+    100% { opacity: 0; transform: translate(-50%, -20px);}
+}
+
+/* Scroll responsivo */
+#resultados {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
